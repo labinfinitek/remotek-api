@@ -6,6 +6,16 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 
 ## [Non rilasciato]
 
+### Sicurezza
+- `go-jose/v4` da v4.1.4 a v4.1.6 (dipendenza di `go-oidc`, usata dal login
+  OIDC che legge le chiavi JWK del provider): chiude GHSA-mgcc-cww5-fp2q
+  (HIGH, DoS nel parsing di JWK con chiavi RSA), GHSA-4w3g-jfj2-cw2q e
+  GHSA-vvm8-gf78-28g4 (MODERATE, panic nel parsing JSON e in CBC-HMAC).
+- Pannello: `vite` da 6.4.4 a 6.4.5, chiude GHSA-8g5g-mxqh-grgj (MODERATE,
+  `server.fs.deny` aggirato con le query). Tocca solo il server di sviluppo:
+  l'immagine serve il pannello gia' costruito, quindi in produzione non era
+  raggiungibile.
+
 ## [0.14.0] - 2026-10-26
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.0`, costruita con Go 1.26.10
 su Alpine 3.24.3. Versione minore: il lasciapassare dell'agente dice cosa
