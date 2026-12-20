@@ -11,10 +11,13 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
   OIDC che legge le chiavi JWK del provider): chiude GHSA-mgcc-cww5-fp2q
   (HIGH, DoS nel parsing di JWK con chiavi RSA), GHSA-4w3g-jfj2-cw2q e
   GHSA-vvm8-gf78-28g4 (MODERATE, panic nel parsing JSON e in CBC-HMAC).
-- Pannello: `vite` da 6.4.4 a 6.4.5, chiude GHSA-8g5g-mxqh-grgj (MODERATE,
-  `server.fs.deny` aggirato con le query). Tocca solo il server di sviluppo:
-  l'immagine serve il pannello gia' costruito, quindi in produzione non era
-  raggiungibile.
+- Pannello: `vite` da 6.4.4 a 6.4.6, chiude GHSA-8g5g-mxqh-grgj (MODERATE,
+  `server.fs.deny` aggirato con le query) e GHSA-p4f5-76q4-ffq7 (CRITICAL,
+  esecuzione di codice dal server di sviluppo esposto in rete). Toccano solo
+  il server di sviluppo: l'immagine serve il pannello gia' costruito, quindi
+  in produzione non erano raggiungibili. `follow-redirects` (via `axios`) da
+  1.16.1 a 1.16.3 (HIGH, credenziali che seguono i redirect); `npm audit`
+  nel build tornava rosso per questi due.
 
 ## [0.14.0] - 2026-10-26
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.0`, costruita con Go 1.26.10
