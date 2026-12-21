@@ -6,6 +6,13 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 
 ## [Non rilasciato]
 
+## [0.14.1] - 2026-12-21
+Immagine `ghcr.io/labinfinitek/remotek-api:0.14.1`, costruita con Go 1.26.12
+su Alpine 3.24.3. Versione di sola sicurezza: dipendenze e Go aggiornati per
+gli avvisi di govulncheck e Dependabot. Nessuna migrazione del database,
+nessuna variabile nuova, contratto col client invariato. Dalla 0.14.0 si
+passa direttamente alla 0.14.1; il rollback e' l'immagine 0.14.0.
+
 ### Sicurezza
 - Go da 1.26.10 a 1.26.12 (riga `go` di `go.mod` e immagine di build):
   chiude sei avvisi della libreria standard raggiunti dal codice secondo
