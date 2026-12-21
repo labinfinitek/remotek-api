@@ -6,6 +6,15 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 
 ## [Non rilasciato]
 
+### Sicurezza
+- Go da 1.26.10 a 1.26.12 (riga `go` di `go.mod` e immagine di build):
+  chiude sei avvisi della libreria standard raggiunti dal codice secondo
+  govulncheck: GO-2026-6859 (crash del server HTTP/1 con `MaxBytesReader`),
+  GO-2026-7037 e GO-2026-7039 (allocazioni eccessive nel parsing dei media
+  type e di `Content-Disposition`), GO-2026-7049 (connessione HTTP/2 via
+  proxy HTTPS condivisa fra destinazioni), GO-2026-7051 (CPU nell'IDNA),
+  GO-2026-7052 (CPU nel `ReverseProxy` con molti trailer).
+
 ## [0.14.0] - 2026-10-26
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.0`, costruita con Go 1.26.10
 su Alpine 3.24.3. Versione minore: il lasciapassare dell'agente dice cosa
