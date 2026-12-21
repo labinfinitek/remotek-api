@@ -6,7 +6,22 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 
 ## [Non rilasciato]
 
-## [0.14.1] - 2026-12-21
+## [0.14.2] - 2026-12-21
+Immagine `ghcr.io/labinfinitek/remotek-api:0.14.2`, costruita con Go 1.26.12
+su Alpine 3.25.1. Contiene tutto quello della 0.14.1, che non e' stata
+pubblicata: la CI di rilascio l'ha fermata per gli avvisi HIGH della base
+Alpine 3.24.3. Nessuna migrazione del database, nessuna variabile nuova,
+contratto col client invariato. Dalla 0.14.0 si passa direttamente alla
+0.14.2; il rollback e' l'immagine 0.14.0.
+
+### Sicurezza
+- Base dell'immagine da Alpine 3.24.3 ad Alpine 3.25.1: chiude
+  CVE-2026-124747 (HIGH, busybox e `ssl_client`), CVE-2026-107494 (HIGH,
+  OpenSSL `libcrypto3` e `libssl3`) e gli altri avvisi di busybox e zlib
+  trovati da trivy. Il binario e' statico e l'immagine non installa
+  pacchetti: cambia solo la base.
+
+## [0.14.1] - 2026-12-21 [NON PUBBLICATA]
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.1`, costruita con Go 1.26.12
 su Alpine 3.24.3. Versione di sola sicurezza: dipendenze e Go aggiornati per
 gli avvisi di govulncheck e Dependabot. Nessuna migrazione del database,
