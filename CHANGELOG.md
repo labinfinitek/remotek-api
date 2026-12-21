@@ -14,6 +14,10 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
   type e di `Content-Disposition`), GO-2026-7049 (connessione HTTP/2 via
   proxy HTTPS condivisa fra destinazioni), GO-2026-7051 (CPU nell'IDNA),
   GO-2026-7052 (CPU nel `ReverseProxy` con molti trailer).
+- `golang.org/x/net` da v0.60.0 a v0.64.0: GO-2026-7052 c'e' anche nella sua
+  copia di HTTP/2, raggiunta. Salgono di conseguenza `x/crypto` v0.60.0,
+  `x/sys` v0.50.0, `x/text` v0.44.0, `x/sync` v0.25.0, `x/mod` v0.42.0,
+  `x/tools` v0.52.0.
 
 ## [0.14.0] - 2026-10-26
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.0`, costruita con Go 1.26.10
