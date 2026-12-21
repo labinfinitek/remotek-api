@@ -18,8 +18,9 @@ contratto col client invariato. Dalla 0.14.0 si passa direttamente alla
 - Base dell'immagine da Alpine 3.24.3 ad Alpine 3.25.1: chiude
   CVE-2026-124747 (HIGH, busybox e `ssl_client`), CVE-2026-107494 (HIGH,
   OpenSSL `libcrypto3` e `libssl3`) e gli altri avvisi di busybox e zlib
-  trovati da trivy. Il binario e' statico e l'immagine non installa
-  pacchetti: cambia solo la base.
+  trovati da trivy, e aggiorna `busybox` e `ssl_client` dal ramo 3.25
+  (CVE-2026-124747 e' corretta in 1.38.0-r12, che nessuna immagine Alpine
+  contiene ancora). Il binario e' statico: cambia solo la base.
 
 ## [0.14.1] - 2026-12-21 [NON PUBBLICATA]
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.1`, costruita con Go 1.26.12
