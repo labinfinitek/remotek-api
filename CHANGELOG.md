@@ -7,6 +7,17 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 ## [Non rilasciato]
 
 ### Sicurezza
+- Go da 1.26.10 a 1.26.12 (riga `go` di `go.mod` e immagine di build):
+  chiude sei avvisi della libreria standard raggiunti dal codice secondo
+  govulncheck: GO-2026-6859 (crash del server HTTP/1 con `MaxBytesReader`),
+  GO-2026-7037 e GO-2026-7039 (allocazioni eccessive nel parsing dei media
+  type e di `Content-Disposition`), GO-2026-7049 (connessione HTTP/2 via
+  proxy HTTPS condivisa fra destinazioni), GO-2026-7051 (CPU nell'IDNA),
+  GO-2026-7052 (CPU nel `ReverseProxy` con molti trailer).
+- `golang.org/x/net` da v0.60.0 a v0.64.0: GO-2026-7052 c'e' anche nella sua
+  copia di HTTP/2, raggiunta. Salgono di conseguenza `x/crypto` v0.60.0,
+  `x/sys` v0.50.0, `x/text` v0.44.0, `x/sync` v0.25.0, `x/mod` v0.42.0,
+  `x/tools` v0.52.0.
 - `go-jose/v4` da v4.1.4 a v4.1.6 (dipendenza di `go-oidc`, usata dal login
   OIDC che legge le chiavi JWK del provider): chiude GHSA-mgcc-cww5-fp2q
   (HIGH, DoS nel parsing di JWK con chiavi RSA), GHSA-4w3g-jfj2-cw2q e
