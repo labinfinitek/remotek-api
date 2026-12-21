@@ -71,7 +71,7 @@ RUN node scripts/verifica-lingue.mjs \
  && npm run build
 
 # --- Immagine finale ---
-FROM docker.io/library/alpine:3.24.3@sha256:b3413572228e34bd1c9245f5565e6cd127005655e8a7899aef33d8e83255c9e6
+FROM docker.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG VERSION=dev
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="remotek-api" \
@@ -80,6 +80,11 @@ LABEL org.opencontainers.image.title="remotek-api" \
       org.opencontainers.image.revision="${REVISION}" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="MIT"
+# busybox (wget dell'HEALTHCHECK) e ssl_client si aggiornano dal ramo 3.25:
+# le correzioni di busybox arrivano nel repository prima che in un'immagine
+# nuova, e Alpine tiene solo l'ultima revisione, quindi non si fissano.
+# trivy a ogni rilascio controlla il risultato.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
 RUN addgroup -S -g 10001 remotek \
  && adduser -S -D -H -h /app -s /sbin/nologin -G remotek -u 10001 remotek
 WORKDIR /app
