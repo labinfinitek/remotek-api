@@ -13,7 +13,7 @@
 # le parti della glibc che non funzionano statiche: netgo e osusergo (DNS e
 # utenti in Go puro), sqlite_omit_load_extension (niente dlopen); timetzdata
 # mette il database dei fusi nel binario, cosi' TZ funziona senza tzdata.
-FROM docker.io/library/golang:1.26.10-trixie@sha256:909771fef53e3dcb0950255f0c9a8b4728c3b841e61509c7b29b098de7ee02d4 AS api
+FROM docker.io/library/golang:1.26.12-trixie@sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045 AS api
 ENV CGO_ENABLED=1 GOFLAGS=-mod=readonly GOTOOLCHAIN=local
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /src
