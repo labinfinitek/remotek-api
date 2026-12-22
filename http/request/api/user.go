@@ -61,8 +61,9 @@ type PeerListQuery struct {
 // LasciapassareForm e' il PC per cui l'agente AI chiede il lasciapassare
 // (POST /api/agente/lasciapassare, ADR-0028), e il modo: assente o
 // amministratore come prima, utente senza i permessi di amministratore; la
-// capacita' (ADR-0033, assente = terminale) e, solo col tunnel, da 1 a 8
-// porte TCP diverse e la durata massima in secondi (Valida). I valori di
+// capacita' (ADR-0033, assente = terminale), solo col tunnel da 1 a 8 porte
+// TCP diverse, e col tunnel e con lo schermo (ADR-0039) la durata massima
+// in secondi (Valida). I valori di
 // oneof sono quelli di service.Modo* e service.Capacita*: un tag non prende
 // costanti.
 type LasciapassareForm struct {
@@ -77,11 +78,12 @@ type LasciapassareForm struct {
 var errPorte = errors.New("porte o durata che non vanno con la capacita'")
 
 // Valida rifiuta porte e durata che non vanno con la capacita': col tunnel
-// almeno una porta, con le altre nessuna porta (neanche []) e nessuna
-// durata.
+// almeno una porta, con le altre nessuna porta (neanche []); la durata solo
+// col tunnel e con lo schermo.
 func (f *LasciapassareForm) Valida() error {
 	tunnel := f.Capacita == service.CapacitaTunnel
-	if (tunnel && len(f.Porte) == 0) || (!tunnel && (f.Porte != nil || f.Durata != 0)) {
+	if tunnel != (len(f.Porte) > 0) || (!tunnel && f.Porte != nil) ||
+		(f.Durata != 0 && !service.CapacitaConDurata(f.Capacita)) {
 		return errPorte
 	}
 	return nil

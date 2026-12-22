@@ -733,7 +733,7 @@ altri, quindi l'ordine sicuro e' quello di `ora`.
 | `terminale.chiuso` | arriva il blocco con `fine` della trascrizione di una sessione terminale; con `sessione` e `verifica` (`integra`, `hash` finale), calcolata come la verifica del pannello. Niente blocchi ne' dati. `sessione.fine` e' `null` se il PC registra la chiusura dopo |
 | `pc.nuovo` | un sysinfo crea un PC che l'API non conosceva |
 | `pc.possibile_copia` | l'API scrive il warn `possibile copia del PC` (Copie dello stesso PC), al massimo uno all'ora per PC; con `copia.cambi`, senza gli indirizzi |
-| `agente.lasciapassare` | l'API rilascia un lasciapassare a un agente AI (Lasciapassare dell'agente); con `agente.agente` e `agente.tecnico` (gli username) e `agente.amministratore`: `true` col modo `amministratore`, `false` col modo `utente` (Lasciapassare dei tecnici, Modi), e `agente.capacita` (Lasciapassare dell'agente, Capacita'), con `agente.porte` e `agente.durata` per il `tunnel`. Mai il lasciapassare ne' il nonce; nessun evento per il lasciapassare di un tecnico |
+| `agente.lasciapassare` | l'API rilascia un lasciapassare a un agente AI (Lasciapassare dell'agente); con `agente.agente` e `agente.tecnico` (gli username) e `agente.amministratore`: `true` col modo `amministratore`, `false` col modo `utente` (Lasciapassare dei tecnici, Modi), e `agente.capacita` (Lasciapassare dell'agente, Capacita'), con `agente.porte` per il `tunnel` e `agente.durata` per il `tunnel` e lo `schermo`. Mai il lasciapassare ne' il nonce; nessun evento per il lasciapassare di un tecnico |
 
 **Campi.** Ogni evento ha `schema`, `id`, `tipo`, `ora` e `pc`; oltre a
 questi, e nient'altro:
@@ -780,8 +780,8 @@ Gli altri oggetti:
 "agente": {"agente": "agente-mario", "tecnico": "mario", "amministratore": true}
 ```
 
-In `agente.lasciapassare` l'oggetto `agente` ha anche la capacita' e, per
-il tunnel, porte e durata (Lasciapassare dell'agente, Capacita'):
+In `agente.lasciapassare` l'oggetto `agente` ha anche la capacita', per il
+tunnel le porte e, per il tunnel e lo schermo, la durata (Lasciapassare dell'agente, Capacita'):
 
 ```json
 "agente": {"agente": "agente-mario", "tecnico": "mario", "amministratore": true, "capacita": "tunnel", "porte": [22, 3389], "durata": 3600}
@@ -928,18 +928,20 @@ default, anche senza il campo), `exec` (comandi non interattivi), `file`
 (trasferimento di file), `tunnel` (tunnel TCP verso porte del PC) o
 `schermo`. Col `tunnel`, e solo con quello, serve `porte`: da 1 a 8 porte
 TCP, ognuna fra 1 e 65535, senza doppioni (per esempio `"porte": [22,
-3389]`), e vale `durata`: la durata massima del tunnel in secondi, fra 60 e
-28800, 3600 se manca. Un altro valore, il tunnel senza porte, o `porte` o
-`durata` con un'altra capacita' (anche `"porte": []`) danno 400 "Parametri
-non validi.". Il registro (`lasciapassare`, versione del database 278) ha
+3389]`). Col `tunnel` e con lo `schermo` vale `durata`: la durata massima
+della sessione in secondi, fra 60 e 28800, 3600 se manca. Un altro valore,
+il tunnel senza porte, `porte` con un'altra capacita' (anche `"porte": []`)
+o `durata` con `terminale`, `exec` o `file` danno 400 "Parametri non
+validi.". Il registro (`lasciapassare`, versione del database 278) ha
 le colonne `capacita` (default `terminale`, anche per le righe di prima e
 per i tecnici), `porte` (separate da virgole, vuoto tranne che per il
-tunnel) e `durata` (0 tranne che per il tunnel).
+tunnel) e `durata` (0 tranne che per il tunnel e lo schermo).
 
 Senza `capacita`, o col `terminale`, il lasciapassare e' il `v` 1 sopra,
 byte per byte. Con le altre e' il **`v` 2**: stessa firma (stesso prefisso,
 stessa chiave), payload con `capacita`, `porte` (lista di interi, `[]`
-tranne che per il tunnel) e `durata` (secondi, 0 tranne che per il tunnel)
+tranne che per il tunnel) e `durata` (secondi, 0 tranne che per il tunnel e
+lo schermo)
 dopo `modo`, in quest'ordine, che fa parte del
 formato:
 `{"v":2,"pc":"<ID>","agente":"<username>","tecnico":"<username del tecnico>","modo":"<modo>","capacita":"<capacita'>","porte":[<porte>],"durata":<secondi>,"emesso":<unix>,"scade":<emesso+60>,"nonce":"<nonce>"}`.

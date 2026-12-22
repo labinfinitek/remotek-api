@@ -6,6 +6,15 @@ Una riga per cambiamento visibile a chi usa o installa il prodotto; la sezione
 
 ## [Non rilasciato]
 
+### Modificato
+- Il lasciapassare dell'agente per lo `schermo` porta la durata massima della
+  sessione (ADR-0039, fase B): `POST /api/agente/lasciapassare` accetta
+  `durata` (secondi fra 60 e 28800, 3600 se manca) anche con `capacita`
+  `schermo`, e la scrive nel payload, nel registro e nell'evento
+  `agente.lasciapassare`. `porte` resta solo del tunnel. Nessun client
+  accetta ancora il lasciapassare di schermo: per chi e' installato non
+  cambia niente.
+
 ## [0.14.2] - 2026-12-21
 Immagine `ghcr.io/labinfinitek/remotek-api:0.14.2`, costruita con Go 1.26.12
 su Alpine 3.25.1. Contiene tutto quello della 0.14.1, che non e' stata

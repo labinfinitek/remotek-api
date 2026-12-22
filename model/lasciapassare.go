@@ -6,7 +6,8 @@ package model
 // payload (versione del database 277; vuoto nelle righe di prima, che erano
 // tutte amministratore). Capacita, Porte e Durata (versione del database
 // 278) sono cio' che apre la sessione dell'agente (ADR-0033), le porte del
-// tunnel, separate da virgole, e la sua durata massima in secondi; i default, anche per le righe di prima, dicono il
+// tunnel, separate da virgole, e la durata massima in secondi del tunnel e
+// dello schermo; i default, anche per le righe di prima, dicono il
 // terminale. Per un tecnico (modo tecnico) Capacita resta terminale e non
 // conta: il suo lasciapassare non la porta. Mai il lasciapassare intero
 // ne' la firma: solo il nonce, che il PC rimanda quando apre la sessione.

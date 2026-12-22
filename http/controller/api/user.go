@@ -112,8 +112,8 @@ func (u *User) Lasciapassare(c *gin.Context) {
 		capacita = service.CapacitaTerminale
 	}
 	durata := f.Durata
-	if capacita == service.CapacitaTunnel && durata == 0 {
-		durata = service.DurataTunnel
+	if service.CapacitaConDurata(capacita) && durata == 0 {
+		durata = service.DurataSessione
 	}
 	agente := service.AllService.UserService.CurUser(c)
 	lp, tecnico, err := service.AllService.LasciapassareService.Rilascia(agente, f.Id, modo, capacita, f.Porte, durata, time.Now())

@@ -44,9 +44,15 @@ const (
 	CapacitaSchermo   = "schermo"
 )
 
-// DurataTunnel e' la durata massima del tunnel, in secondi, quando
-// l'agente non la chiede (ADR-0033).
-const DurataTunnel = 3600
+// DurataSessione e' la durata massima del tunnel (ADR-0033) e dello schermo
+// (ADR-0039), in secondi, quando l'agente non la chiede.
+const DurataSessione = 3600
+
+// CapacitaConDurata dice se il lasciapassare di capacita porta la durata
+// massima della sessione: il tunnel e lo schermo.
+func CapacitaConDurata(capacita string) bool {
+	return capacita == CapacitaTunnel || capacita == CapacitaSchermo
+}
 
 // Errori del rilascio: il testo e' l'ID del messaggio che ErrorErr trova
 // nella catena.
@@ -71,8 +77,9 @@ var (
 
 // PayloadLasciapassare e' cio' che il lasciapassare dice al PC; i campi
 // vanno nel JSON in quest'ordine, che fa parte del formato. Capacita, Porte
-// e Durata ci sono solo col v 2 (Porte e' [] e Durata 0 tranne che per il
-// tunnel): il v 1 e' quello di prima, byte per byte.
+// e Durata ci sono solo col v 2 (Porte e' [] tranne che per il tunnel,
+// Durata 0 tranne che per il tunnel e lo schermo): il v 1 e' quello di
+// prima, byte per byte.
 type PayloadLasciapassare struct {
 	V        int    `json:"v"`
 	Pc       string `json:"pc"`
@@ -128,8 +135,8 @@ type LasciapassareService struct {
 
 // Rilascia firma, all'ora adesso, il lasciapassare dell'agente per il PC
 // pc nel modo modo (ModoAmministratore o ModoUtente), con la capacita'
-// capacita e, per il tunnel, le porte porte e la durata massima durata (in
-// secondi), e lo registra, senza firma.
+// capacita, per il tunnel le porte porte e, per il tunnel e lo schermo, la
+// durata massima durata (in secondi), e lo registra, senza firma.
 // Restituisce il lasciapassare e il tecnico dell'agente. Rifiuta con
 // ErrLasciapassareSpento senza chiave, con ErrNonAgente se agente non e' un
 // agente AI attivo, con ErrTecnicoNonAttivo se il suo tecnico non c'e' o e'

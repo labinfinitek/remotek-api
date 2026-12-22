@@ -732,7 +732,7 @@ others, so the reliable order is `ora`.
 | `terminale.chiuso` | the block with `fine` of a terminal session transcript arrives; with `sessione` and `verifica` (`integra`, final `hash`), computed as the panel's verification. No blocks or data. `sessione.fine` is `null` if the PC records the close later |
 | `pc.nuovo` | a sysinfo creates a PC the API did not know |
 | `pc.possibile_copia` | the API writes the `possibile copia del PC` warn (Copies of the same PC), at most one per hour per PC; with `copia.cambi`, without the addresses |
-| `agente.lasciapassare` | the API issues a pass to an AI agent (Agent pass); with `agente.agente` and `agente.tecnico` (the usernames) and `agente.amministratore`: `true` with mode `amministratore`, `false` with mode `utente` (Technicians' pass, Modes), and `agente.capacita` (Agent pass, Capabilities), with `agente.porte` and `agente.durata` for `tunnel`. Never the pass nor the nonce; no event for a technician's pass |
+| `agente.lasciapassare` | the API issues a pass to an AI agent (Agent pass); with `agente.agente` and `agente.tecnico` (the usernames) and `agente.amministratore`: `true` with mode `amministratore`, `false` with mode `utente` (Technicians' pass, Modes), and `agente.capacita` (Agent pass, Capabilities), with `agente.porte` for `tunnel` and `agente.durata` for `tunnel` and `schermo`. Never the pass nor the nonce; no event for a technician's pass |
 
 **Fields.** Every event has `schema`, `id`, `tipo`, `ora` and `pc`; on top
 of these, and nothing else:
@@ -779,8 +779,8 @@ The other objects:
 "agente": {"agente": "agente-mario", "tecnico": "mario", "amministratore": true}
 ```
 
-In `agente.lasciapassare` the `agente` object also has the capability and,
-for the tunnel, ports and duration (Agent pass, Capabilities):
+In `agente.lasciapassare` the `agente` object also has the capability,
+for the tunnel the ports and, for the tunnel and the screen, the duration (Agent pass, Capabilities):
 
 ```json
 "agente": {"agente": "agente-mario", "tecnico": "mario", "amministratore": true, "capacita": "tunnel", "porte": [22, 3389], "durata": 3600}
@@ -927,19 +927,21 @@ default, also without the field), `exec` (non-interactive commands),
 `file` (file transfer), `tunnel` (TCP tunnel to ports of the PC) or
 `schermo` (screen). With `tunnel`, and only with it, `porte` is required:
 1 to 8 TCP ports, each between 1 and 65535, without duplicates (for
-example `"porte": [22, 3389]`), and `durata` applies: the tunnel's
-maximum duration in seconds, between 60 and 28800, 3600 if missing. Any
-other value, a tunnel without ports, or `porte` or `durata` with another
-capability (`"porte": []` too) give 400 "Params validation failed.". The
+example `"porte": [22, 3389]`). With `tunnel` and `schermo`, `durata`
+applies: the session's maximum duration in seconds, between 60 and 28800,
+3600 if missing. Any other value, a tunnel without ports, `porte` with
+another capability (`"porte": []` too) or `durata` with `terminale`, `exec`
+or `file` give 400 "Params validation failed.". The
 register (`lasciapassare`, database version 278) has the columns
 `capacita` (default `terminale`, also for earlier rows and for
 technicians), `porte` (comma-separated, empty except for the tunnel) and
-`durata` (0 except for the tunnel).
+`durata` (0 except for the tunnel and the screen).
 
 Without `capacita`, or with `terminale`, the pass is the `v` 1 above, byte
 for byte. With the others it is **`v` 2**: same signature (same prefix,
 same key), payload with `capacita`, `porte` (list of integers, `[]`
-except for the tunnel) and `durata` (seconds, 0 except for the tunnel)
+except for the tunnel) and `durata` (seconds, 0 except for the tunnel and
+the screen)
 after `modo`, in this order, which is part of the
 format:
 `{"v":2,"pc":"<ID>","agente":"<username>","tecnico":"<technician username>","modo":"<mode>","capacita":"<capability>","porte":[<ports>],"durata":<seconds>,"emesso":<unix>,"scade":<emesso+60>,"nonce":"<nonce>"}`.
