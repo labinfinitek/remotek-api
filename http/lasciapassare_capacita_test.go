@@ -14,9 +14,10 @@ import (
 // TestLasciapassareCapacita prova sul router vero le capacita' di POST
 // /api/agente/lasciapassare (ADR-0033): senza campi, o col terminale, il
 // payload e' il v 1 di prima, byte per byte; con le altre e' il v 2, con
-// capacita, porte e durata dopo modo (col tunnel 3600 se manca). Il
-// registro ha capacita', porte e durata, l'evento agente.lasciapassare
-// agente.capacita e, per il tunnel, agente.porte e agente.durata.
+// capacita, porte e durata dopo modo (col tunnel e con lo schermo 3600 se
+// manca). Il registro ha capacita', porte e durata, l'evento
+// agente.lasciapassare agente.capacita, per il tunnel agente.porte e, per il
+// tunnel e lo schermo, agente.durata.
 func TestLasciapassareCapacita(t *testing.T) {
 	for _, tc := range []struct {
 		caso, campi, capacita, porte, evento string
@@ -26,7 +27,8 @@ func TestLasciapassareCapacita(t *testing.T) {
 		{"terminale", `,"capacita":"terminale"`, "terminale", "", `,"capacita":"terminale"}`, 0},
 		{"exec", `,"capacita":"exec"`, "exec", "", `,"capacita":"exec"}`, 0},
 		{"file", `,"capacita":"file"`, "file", "", `,"capacita":"file"}`, 0},
-		{"schermo", `,"capacita":"schermo"`, "schermo", "", `,"capacita":"schermo"}`, 0},
+		{"schermo", `,"capacita":"schermo"`, "schermo", "", `,"capacita":"schermo","durata":3600}`, 3600},
+		{"schermo con durata", `,"capacita":"schermo","durata":600`, "schermo", "", `,"capacita":"schermo","durata":600}`, 600},
 		{"tunnel", `,"capacita":"tunnel","porte":[3389,22]`, "tunnel", "3389,22", `,"capacita":"tunnel","porte":[3389,22],"durata":3600}`, 3600},
 		{"tunnel con durata", `,"capacita":"tunnel","porte":[22],"durata":28800`, "tunnel", "22", `,"capacita":"tunnel","porte":[22],"durata":28800}`, 28800},
 	} {
@@ -65,8 +67,8 @@ func TestLasciapassareCapacita(t *testing.T) {
 // TestLasciapassarePorteRifiutate prova sul router vero che porte e
 // capacita' fuori regola danno 400 col messaggio tradotto, senza registro
 // ne' evento: tunnel senza porte o con [], porte fuori da 1-65535, doppie
-// o piu' di 8, durata fuori da 60-28800, porte o durata con un'altra
-// capacita', capacita' fuori elenco.
+// o piu' di 8, durata fuori da 60-28800, porte senza il tunnel, durata
+// senza il tunnel ne' lo schermo, capacita' fuori elenco.
 func TestLasciapassarePorteRifiutate(t *testing.T) {
 	for _, tc := range []struct{ caso, campi string }{
 		{"tunnel senza porte", `"capacita":"tunnel"`},
@@ -79,6 +81,12 @@ func TestLasciapassarePorteRifiutate(t *testing.T) {
 		{"durata 28801", `"capacita":"tunnel","porte":[22],"durata":28801`},
 		{"porte con exec", `"capacita":"exec","porte":[22]`},
 		{"durata con file", `"capacita":"file","durata":3600`},
+		{"durata con exec", `"capacita":"exec","durata":3600`},
+		{"durata senza capacita", `"durata":3600`},
+		{"schermo con porte", `"capacita":"schermo","porte":[22]`},
+		{"schermo con porte vuote", `"capacita":"schermo","porte":[]`},
+		{"schermo, durata 59", `"capacita":"schermo","durata":59`},
+		{"schermo, durata 28801", `"capacita":"schermo","durata":28801`},
 		{"porte senza capacita", `"porte":[22]`},
 		{"capacita fuori elenco", `"capacita":"shell"`},
 	} {

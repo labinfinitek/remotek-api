@@ -83,8 +83,8 @@ type CopiaEvento struct {
 
 // AgenteEvento e' l'agente AI di un lasciapassare (ADR-0028): gli username
 // dell'agente e del suo tecnico, e se ha i permessi di amministratore; in
-// agente.lasciapassare anche la capacita' (ADR-0033) e, per il tunnel, le
-// porte e la durata massima. Mai il lasciapassare ne' il nonce.
+// agente.lasciapassare anche la capacita' (ADR-0033), per il tunnel le porte
+// e, per il tunnel e lo schermo, la durata massima. Mai il lasciapassare ne' il nonce.
 type AgenteEvento struct {
 	Agente         string `json:"agente"`
 	Tecnico        string `json:"tecnico"`
